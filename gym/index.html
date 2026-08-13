@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORGE FITNESS — Premium Gym in Tiruchirappalli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0a;
+    --black-soft:#141414;
+    --panel:#1a1a1a;
+    --line:#2c2c2c;
+    --white:#f6f5f1;
+    --off:#c8c6bf;
+    --steel:#8a8a84;
+    --red:#e0332a;
+    --whatsapp:#25D366;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    line-height:0.95;
+  }
+  .eyebrow{
+    font-family:'Oswald',sans-serif;
+    font-size:0.75rem;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--red);
+    font-weight:600;
+    margin-bottom:14px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px;height:2px;
+    background:var(--red);
+    display:inline-block;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ::selection{background:var(--red);color:var(--white);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--red);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  section{
+    padding:120px 0;
+    position:relative;
+  }
+  @media(max-width:768px){
+    section{padding:80px 0;}
+    .wrap{padding:0 22px;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:200;
+    padding:22px 0;
+    background:rgba(10,10,10,0.7);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s, background .3s, padding .3s;
+  }
+  header.scrolled{
+    border-bottom:1px solid var(--line);
+    padding:14px 0;
+    background:rgba(10,10,10,0.92);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    font-family:'Anton',sans-serif;
+    font-size:1.5rem;
+    letter-spacing:1px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo span{color:var(--red);}
+  .nav-links{
+    display:flex;gap:38px;
+    font-family:'Oswald',sans-serif;
+    font-size:0.82rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  .nav-links a{
+    position:relative;
+    padding-bottom:4px;
+    color:var(--off);
+    transition:color .25s;
+  }
+  .nav-links a:hover{color:var(--white);}
+  .nav-links a::after{
+    content:"";
+    position:absolute;left:0;bottom:0;
+    width:0;height:1px;background:var(--red);
+    transition:width .25s;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    display:flex;align-items:center;gap:22px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Oswald',sans-serif;
+    font-size:0.8rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    font-weight:600;
+    padding:13px 26px;
+    border:1px solid var(--white);
+    color:var(--white);
+    transition:all .25s;
+    white-space:nowrap;
+    cursor:pointer;
+    background:none;
+  }
+  .btn:hover{background:var(--white);color:var(--black);}
+  .btn-solid{
+    background:var(--white);color:var(--black);
+  }
+  .btn-solid:hover{background:var(--red);border-color:var(--red);color:var(--white);}
+  .btn-wa{
+    border-color:var(--whatsapp);
+    color:var(--whatsapp);
+  }
+  .btn-wa:hover{background:var(--whatsapp);color:var(--black);}
+  .menu-toggle{
+    display:none;
+    flex-direction:column;gap:5px;
+    background:none;border:none;cursor:pointer;
+  }
+  .menu-toggle span{width:26px;height:2px;background:var(--white);}
+
+  @media(max-width:900px){
+    .nav-links{
+      position:fixed;top:0;right:-100%;
+      width:70%;max-width:320px;height:100vh;
+      background:var(--black-soft);
+      flex-direction:column;
+      padding:100px 40px;
+      transition:right .35s ease;
+      border-left:1px solid var(--line);
+    }
+    .nav-links.open{right:0;}
+    .nav-cta .btn:not(.btn-wa-small){display:none;}
+    .menu-toggle{display:flex;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding-top:140px;
+    background:
+      radial-gradient(ellipse 80% 60% at 80% 10%, rgba(224,51,42,0.12), transparent 60%),
+      linear-gradient(180deg, #0a0a0a 0%, #0e0e0e 100%);
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+    align-items:center;
+  }
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+  }
+  .hero h1{
+    font-size:clamp(3.2rem, 7.5vw, 6.2rem);
+    color:var(--white);
+  }
+  .hero h1 em{
+    font-style:normal;
+    -webkit-text-stroke:1.5px var(--white);
+    color:transparent;
+  }
+  .hero p.lead{
+    margin-top:26px;
+    font-size:1.08rem;
+    color:var(--off);
+    max-width:480px;
+    line-height:1.7;
+  }
+  .hero-actions{
+    margin-top:40px;
+    display:flex;gap:16px;flex-wrap:wrap;
+  }
+  .hero-plate-visual{
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    height:420px;
+  }
+  .barbell{
+    display:flex;align-items:center;
+  }
+  .plate{
+    border-radius:50%;
+    border:3px solid var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    color:var(--white);
+    background:var(--black-soft);
+    flex-shrink:0;
+  }
+  .plate.p1{width:220px;height:220px;font-size:2.2rem;border-color:var(--red);color:var(--red);}
+  .plate.p2{width:170px;height:170px;font-size:1.5rem;margin-left:-40px;z-index:-1;opacity:.7;}
+  .plate.p3{width:130px;height:130px;font-size:1.1rem;margin-left:-30px;z-index:-2;opacity:.4;}
+  .hero-stats{
+    margin-top:56px;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    border-top:1px solid var(--line);
+    padding-top:30px;
+  }
+  .hero-stats .num{
+    font-family:'Anton',sans-serif;
+    font-size:2.2rem;color:var(--white);
+  }
+  .hero-stats .lbl{
+    font-family:'Oswald',sans-serif;
+    font-size:0.72rem;letter-spacing:1px;
+    color:var(--steel);text-transform:uppercase;
+    margin-top:4px;
+  }
+  @media(max-width:700px){
+    .hero-stats{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* ---------- SECTION HEAD ---------- */
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:30px;margin-bottom:60px;flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-size:clamp(2.2rem,4.5vw,3.4rem);
+  }
+  .section-head p{
+    color:var(--steel);max-width:360px;font-size:0.95rem;line-height:1.6;
+  }
+
+  /* ---------- EQUIPMENT ---------- */
+  .equip-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media(max-width:900px){.equip-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.equip-grid{grid-template-columns:1fr;}}
+  .equip-card{
+    background:var(--black);
+    padding:44px 34px;
+    transition:background .3s;
+    position:relative;
+    overflow:hidden;
+  }
+  .equip-card:hover{background:var(--black-soft);}
+  .equip-num{
+    font-family:'Oswald',sans-serif;
+    font-size:0.75rem;color:var(--red);letter-spacing:2px;
+  }
+  .equip-card h3{
+    font-size:1.5rem;margin:18px 0 12px;color:var(--white);
+  }
+  .equip-card p{
+    color:var(--steel);font-size:0.92rem;line-height:1.6;
+  }
+  .equip-icon{
+    width:46px;height:46px;
+    border:1px solid var(--off);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;
+  }
+
+  /* ---------- MEMBERSHIP ---------- */
+  .plans{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  @media(max-width:900px){.plans{grid-template-columns:1fr;}}
+  .plan-card{
+    border:1px solid var(--line);
+    padding:44px 34px;
+    display:flex;flex-direction:column;
+    position:relative;
+    background:var(--black-soft);
+    transition:transform .3s, border-color .3s;
+  }
+  .plan-card:hover{transform:translateY(-6px);border-color:var(--off);}
+  .plan-card.featured{
+    background:var(--white);color:var(--black);
+    border-color:var(--white);
+  }
+  .plan-card.featured .plan-tag{background:var(--red);color:var(--white);}
+  .plan-card.featured .plan-price span{color:var(--black);}
+  .plan-card.featured p, .plan-card.featured li{color:#3a3a38;}
+  .plan-card.featured .plate-mark{border-color:var(--black);color:var(--black);}
+  .plan-tag{
+    position:absolute;top:-13px;left:34px;
+    background:var(--red);color:var(--white);
+    font-family:'Oswald',sans-serif;
+    font-size:0.68rem;letter-spacing:2px;
+    padding:5px 12px;text-transform:uppercase;font-weight:600;
+  }
+  .plate-mark{
+    width:64px;height:64px;border-radius:50%;
+    border:2px solid var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Anton',sans-serif;font-size:1rem;
+    margin-bottom:26px;
+  }
+  .plan-card h3{font-size:1.6rem;margin-bottom:6px;}
+  .plan-sub{font-size:0.85rem;color:var(--steel);margin-bottom:22px;}
+  .plan-price{
+    font-family:'Anton',sans-serif;font-size:2.6rem;
+    margin-bottom:24px;
+  }
+  .plan-price span{
+    font-family:'Inter',sans-serif;font-size:0.95rem;
+    font-weight:500;color:var(--steel);
+  }
+  .plan-card ul{
+    list-style:none;flex-grow:1;margin-bottom:30px;
+  }
+  .plan-card li{
+    padding:10px 0;border-top:1px solid var(--line);
+    font-size:0.92rem;color:var(--off);
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .plan-card.featured li{border-top:1px solid #ddd;}
+  .plan-card li::before{content:"—";color:var(--red);flex-shrink:0;}
+
+  /* ---------- TIMING ---------- */
+  .timing-wrap{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  }
+  @media(max-width:900px){.timing-wrap{grid-template-columns:1fr;gap:40px;}}
+  .timing-table{width:100%;border-collapse:collapse;}
+  .timing-table tr{border-bottom:1px solid var(--line);}
+  .timing-table td{padding:20px 0;font-family:'Oswald',sans-serif;}
+  .timing-table td:first-child{
+    text-transform:uppercase;letter-spacing:1.5px;font-size:0.9rem;color:var(--off);font-weight:500;
+  }
+  .timing-table td:last-child{
+    text-align:right;font-size:1.15rem;color:var(--white);font-weight:600;
+  }
+  .timing-note{
+    margin-top:24px;font-size:0.85rem;color:var(--steel);line-height:1.7;
+  }
+  .timing-note strong{color:var(--red);}
+
+  /* ---------- RESULTS ---------- */
+  .results-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);margin-bottom:70px;
+  }
+  @media(max-width:800px){.results-grid{grid-template-columns:repeat(2,1fr);}}
+  .result-stat{
+    background:var(--black);padding:40px 26px;text-align:center;
+  }
+  .result-stat .num{
+    font-family:'Anton',sans-serif;font-size:3rem;color:var(--red);
+  }
+  .result-stat .lbl{
+    font-family:'Oswald',sans-serif;font-size:0.75rem;letter-spacing:1.5px;
+    color:var(--steel);text-transform:uppercase;margin-top:8px;
+  }
+  .testimonials{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  @media(max-width:900px){.testimonials{grid-template-columns:1fr;}}
+  .testi-card{
+    border:1px solid var(--line);padding:34px;background:var(--black-soft);
+  }
+  .testi-card .quote{
+    font-size:1.02rem;line-height:1.7;color:var(--off);margin-bottom:22px;
+  }
+  .testi-name{font-family:'Oswald',sans-serif;font-weight:600;color:var(--white);font-size:0.95rem;}
+  .testi-role{font-size:0.78rem;color:var(--steel);margin-top:2px;}
+
+  /* ---------- LOCATION / CONTACT ---------- */
+  .contact-wrap{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  }
+  @media(max-width:900px){.contact-wrap{grid-template-columns:1fr;}}
+  .contact-list{list-style:none;margin-top:30px;}
+  .contact-list li{
+    padding:18px 0;border-top:1px solid var(--line);
+    display:flex;gap:16px;align-items:flex-start;
+  }
+  .contact-list .ic{color:var(--red);font-family:'Oswald',sans-serif;font-weight:700;width:20px;}
+  .contact-list .label{font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--steel);font-family:'Oswald',sans-serif;}
+  .contact-list .val{font-size:1rem;color:var(--white);margin-top:3px;}
+  .map-frame{
+    border:1px solid var(--line);height:100%;min-height:340px;
+    background:var(--black-soft);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .map-frame iframe{width:100%;height:100%;min-height:340px;filter:grayscale(1) invert(0.92) contrast(0.9);border:0;}
+
+  /* ---------- FOOTER CTA ---------- */
+  .cta-band{
+    background:var(--white);color:var(--black);
+    padding:90px 0;text-align:center;
+  }
+  .cta-band h2{font-size:clamp(2.2rem,5vw,3.6rem);color:var(--black);}
+  .cta-band p{color:#4a4a48;margin:18px auto 34px;max-width:460px;}
+  .cta-band .btn-solid{border-color:var(--black);}
+
+  footer{
+    background:var(--black);padding:60px 0 30px;border-top:1px solid var(--line);
+  }
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:50px;
+  }
+  @media(max-width:700px){.footer-grid{grid-template-columns:1fr;}}
+  footer h4{
+    font-family:'Oswald',sans-serif;font-size:0.78rem;letter-spacing:2px;
+    text-transform:uppercase;color:var(--steel);margin-bottom:18px;font-weight:600;
+  }
+  footer ul{list-style:none;}
+  footer li{margin-bottom:10px;}
+  footer a{color:var(--off);font-size:0.92rem;transition:color .2s;}
+  footer a:hover{color:var(--red);}
+  .footer-bottom{
+    border-top:1px solid var(--line);padding-top:24px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:0.8rem;color:var(--steel);
+  }
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .wa-float{
+    position:fixed;bottom:28px;right:28px;z-index:300;
+    width:60px;height:60px;border-radius:50%;
+    background:var(--whatsapp);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 24px rgba(0,0,0,0.5);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,0.55), 0 6px 24px rgba(0,0,0,0.5);}
+    70%{box-shadow:0 0 0 16px rgba(37,211,102,0), 0 6px 24px rgba(0,0,0,0.5);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0), 0 6px 24px rgba(0,0,0,0.5);}
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .wa-float{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <nav class="wrap">
+    <div class="logo">FORGE<span>.</span>FITNESS</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#equipment">Equipment</a>
+      <a href="#membership">Membership</a>
+      <a href="#timing">Timing</a>
+      <a href="#results">Results</a>
+      <a href="#contact">Visit Us</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-wa" href="https://wa.me/919876543210?text=Hi%20Forge%20Fitness%2C%20I%27d%20like%20to%20book%20a%20free%20trial." target="_blank" rel="noopener">WhatsApp Us</a>
+      <a class="btn btn-solid" href="#membership">Join Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Tiruchirappalli's Premium Strength Club</div>
+      <h1>Train<br>Like It's <em>War</em>.</h1>
+      <p class="lead">Forge Fitness is Trichy's blacked-out training ground — Olympic platforms, premium strength machines, and coaches who track every rep. No fluff. Just results.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#membership">View Membership Plans</a>
+        <a class="btn btn-wa" href="https://wa.me/919876543210?text=Hi%20Forge%20Fitness%2C%20I%27d%20like%20to%20book%20a%20free%20trial%20session." target="_blank" rel="noopener">
+          Book Free Trial on WhatsApp
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div><div class="num">1200+</div><div class="lbl">Active Members</div></div>
+        <div><div class="num">40+</div><div class="lbl">Equipment Stations</div></div>
+        <div><div class="num">12</div><div class="lbl">Certified Coaches</div></div>
+        <div><div class="num">7</div><div class="lbl">Years in Trichy</div></div>
+      </div>
+    </div>
+
+    <div class="hero-plate-visual">
+      <div class="barbell">
+        <div class="plate p3"></div>
+        <div class="plate p2"></div>
+        <div class="plate p1">45<br>KG</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EQUIPMENT ================= -->
+<section id="equipment">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">The Floor</div>
+        <h2>Equipment Built<br>For Serious Lifters</h2>
+      </div>
+      <p>Six dedicated zones across 12,000 sq.ft. — every station imported and maintained to commercial-grade standard.</p>
+    </div>
+
+    <div class="equip-grid">
+      <div class="equip-card reveal">
+        <div class="equip-num">01</div>
+        <h3>Free Weight Zone</h3>
+        <p>Dumbbells from 1kg to 50kg, Olympic barbells, bumper plates, squat racks and power cages for raw strength training.</p>
+      </div>
+      <div class="equip-card reveal">
+        <div class="equip-num">02</div>
+        <h3>Strength Machines</h3>
+        <p>Full range of plate-loaded and pin-loaded machines — leg press, cable crossover, Smith machine, chest & back stations.</p>
+      </div>
+      <div class="equip-card reveal">
+        <div class="equip-num">03</div>
+        <h3>Cardio Deck</h3>
+        <p>Treadmills, cross-trainers, rowing machines and spin bikes with individual screens, facing a full glass city view.</p>
+      </div>
+      <div class="equip-card reveal">
+        <div class="equip-num">04</div>
+        <h3>Functional Training</h3>
+        <p>Battle ropes, kettlebells, sleds, TRX rigs and plyo boxes for athletic conditioning and fat-loss circuits.</p>
+      </div>
+      <div class="equip-card reveal">
+        <div class="equip-num">05</div>
+        <h3>Olympic Lifting Platform</h3>
+        <p>Dedicated rubberized platforms for clean & jerk, snatch and heavy compound lifts — built for competitive lifters.</p>
+      </div>
+      <div class="equip-card reveal">
+        <div class="equip-num">06</div>
+        <h3>Recovery Lounge</h3>
+        <p>Sauna, percussion massage guns, foam rolling and stretch zone to help you recover as hard as you train.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEMBERSHIP ================= -->
+<section id="membership" style="background:var(--black-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Membership</div>
+        <h2>Pick Your<br>Plate. Pick Your Plan.</h2>
+      </div>
+      <p>Every plan includes locker access, free fitness assessment and app-based workout tracking. Cancel or upgrade anytime.</p>
+    </div>
+
+    <div class="plans">
+      <div class="plan-card reveal">
+        <div class="plate-mark">10<br>KG</div>
+        <h3>Starter</h3>
+        <div class="plan-sub">For those just getting under the bar</div>
+        <div class="plan-price">₹1,500<span>/month</span></div>
+        <ul>
+          <li>Full gym floor access</li>
+          <li>Cardio + strength machines</li>
+          <li>1 free fitness assessment</li>
+          <li>Locker & shower access</li>
+          <li>Standard hours (5 AM – 10 PM)</li>
+        </ul>
+        <a class="btn" href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20STARTER%20membership%20plan." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      </div>
+
+      <div class="plan-card featured reveal">
+        <div class="plan-tag">Most Popular</div>
+        <div class="plate-mark">20<br>KG</div>
+        <h3>Pro</h3>
+        <div class="plan-sub">For lifters chasing real progress</div>
+        <div class="plan-price">₹2,500<span>/month</span></div>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>4 personal training sessions/month</li>
+          <li>Group classes (HIIT, functional)</li>
+          <li>Custom diet & macro plan</li>
+          <li>Monthly InBody scan</li>
+        </ul>
+        <a class="btn btn-solid" href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20PRO%20membership%20plan." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      </div>
+
+      <div class="plan-card reveal">
+        <div class="plate-mark">45<br>KG</div>
+        <h3>Elite</h3>
+        <div class="plan-sub">For athletes who want it all</div>
+        <div class="plan-price">₹4,000<span>/month</span></div>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Unlimited personal training</li>
+          <li>Sauna & recovery lounge access</li>
+          <li>Supplement & nutrition consult</li>
+          <li>Priority slot booking, 24/7 access</li>
+        </ul>
+        <a class="btn" href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20ELITE%20membership%20plan." target="_blank" rel="noopener">Enquire on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMING ================= -->
+<section id="timing">
+  <div class="wrap timing-wrap">
+    <div class="reveal">
+      <div class="eyebrow">Hours</div>
+      <h2>Open Early.<br>Closed Late.</h2>
+      <p style="color:var(--off);margin-top:20px;max-width:420px;line-height:1.7;">
+        Two shifts every weekday so you can train before work or after — plus a dedicated Sunday session for recovery and mobility work.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <table class="timing-table">
+        <tr><td>Monday – Friday (Morning)</td><td>5:00 AM – 11:00 AM</td></tr>
+        <tr><td>Monday – Friday (Evening)</td><td>4:00 PM – 10:00 PM</td></tr>
+        <tr><td>Saturday</td><td>6:00 AM – 9:00 PM</td></tr>
+        <tr><td>Sunday</td><td>7:00 AM – 12:00 PM</td></tr>
+        <tr><td>Elite Members</td><td>24/7 Access</td></tr>
+      </table>
+      <p class="timing-note"><strong>Note:</strong> Gym floor closes 15 minutes before listed time for cleaning. Public holiday hours are announced on our WhatsApp broadcast list.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" style="background:var(--black-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Results</div>
+        <h2>The Numbers<br>Don't Lie</h2>
+      </div>
+      <p>Real progress, tracked from day one — through monthly InBody scans and coach check-ins.</p>
+    </div>
+
+    <div class="results-grid reveal">
+      <div class="result-stat"><div class="num">500+</div><div class="lbl">Transformations</div></div>
+      <div class="result-stat"><div class="num">4–6</div><div class="lbl">Avg. Months to Goal</div></div>
+      <div class="result-stat"><div class="num">92%</div><div class="lbl">Member Retention</div></div>
+      <div class="result-stat"><div class="num">8kg</div><div class="lbl">Avg. Fat Loss / Quarter</div></div>
+    </div>
+
+    <div class="testimonials">
+      <div class="testi-card reveal">
+        <p class="quote">"Dropped 14kg in five months without starving myself. The coaches actually track your macros, not just hand you a sheet."</p>
+        <div class="testi-name">Karthik R.</div>
+        <div class="testi-role">Member since 2023, Thillai Nagar</div>
+      </div>
+      <div class="testi-card reveal">
+        <p class="quote">"Best equipment in Trichy, hands down. The Olympic platform alone was worth switching gyms for."</p>
+        <div class="testi-name">Divya S.</div>
+        <div class="testi-role">Competitive Powerlifter</div>
+      </div>
+      <div class="testi-card reveal">
+        <p class="quote">"Booked my trial on WhatsApp, walked in the next morning. Zero hassle, and the 5 AM batch is packed with serious people."</p>
+        <div class="testi-name">Mohammed A.</div>
+        <div class="testi-role">Member since 2024, Cantonment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT / LOCATION ================= -->
+<section id="contact">
+  <div class="wrap contact-wrap">
+    <div class="reveal">
+      <div class="eyebrow">Visit Us</div>
+      <h2>Find Us In<br>Tiruchirappalli</h2>
+      <ul class="contact-list">
+        <li>
+          <span class="ic">—</span>
+          <div>
+            <div class="label">Address</div>
+            <div class="val">24, Salai Road, Thillai Nagar, Tiruchirappalli, Tamil Nadu 620017</div>
+          </div>
+        </li>
+        <li>
+          <span class="ic">—</span>
+          <div>
+            <div class="label">Phone / WhatsApp</div>
+            <div class="val">+91 98765 43210</div>
+          </div>
+        </li>
+        <li>
+          <span class="ic">—</span>
+          <div>
+            <div class="label">Email</div>
+            <div class="val">hello@forgefitnesstrichy.in</div>
+          </div>
+        </li>
+        <li>
+          <span class="ic">—</span>
+          <div>
+            <div class="label">Landmark</div>
+            <div class="val">Opposite Chathiram Bus Stand, 5 mins from Trichy Junction</div>
+          </div>
+        </li>
+      </ul>
+      <div style="margin-top:30px;">
+        <a class="btn btn-wa" href="https://wa.me/919876543210?text=Hi%20Forge%20Fitness%2C%20I%27d%20like%20directions%20to%20your%20gym." target="_blank" rel="noopener">Get Directions on WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="map-frame reveal">
+      <iframe src="https://www.google.com/maps?q=Tiruchirappalli,Tamil%20Nadu&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Forge Fitness location map"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BAND ================= -->
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Your First Session<br>Is On Us.</h2>
+    <p>No commitment, no card required. Message us on WhatsApp and we'll block your slot for tomorrow.</p>
+    <a class="btn btn-solid" href="https://wa.me/919876543210?text=Hi%20Forge%20Fitness%2C%20I%27d%20like%20to%20claim%20my%20free%20trial%20session." target="_blank" rel="noopener">Claim Your Free Trial →</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:16px;">FORGE<span>.</span>FITNESS</div>
+        <p style="color:var(--steel);font-size:0.9rem;max-width:280px;line-height:1.7;">
+          Tiruchirappalli's premium strength & conditioning gym. Built for people who train with intent.
+        </p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#equipment">Equipment</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#timing">Timing</a></li>
+          <li><a href="#results">Results</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp: +91 98765 43210</a></li>
+          <li><a href="mailto:hello@forgefitnesstrichy.in">hello@forgefitnesstrichy.in</a></li>
+          <li><a href="#contact">Thillai Nagar, Trichy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Forge Fitness, Tiruchirappalli. All rights reserved.</span>
+      <span>Sample website — replace placeholder contact details before going live.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= WHATSAPP FLOAT BUTTON ================= -->
+<a class="wa-float" href="https://wa.me/919876543210?text=Hi%20Forge%20Fitness%2C%20I%20have%20a%20question." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+    <path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.87 11.88L4 20l4.24-1.11a7.9 7.9 0 0 0 3.8.97h.003a7.94 7.94 0 0 0 5.57-13.54zM12.05 18.4h-.003a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.66.67-2.44-.16-.25a6.6 6.6 0 0 1 10.31-8.18 6.55 6.55 0 0 1 1.94 4.67 6.62 6.62 0 0 1-6.65 6.6z" fill="#0a0a0a"/>
+    <path d="M15.5 13.3c-.18-.09-1.07-.53-1.24-.59-.17-.06-.29-.09-.41.09-.12.18-.47.59-.58.71-.11.12-.21.14-.4.05-.18-.09-.78-.29-1.48-.92-.55-.49-.92-1.09-1.03-1.27-.11-.18-.01-.28.08-.37.08-.08.18-.21.27-.32.09-.11.12-.18.18-.3.06-.12.03-.23-.02-.32-.05-.09-.41-.98-.56-1.35-.15-.35-.3-.3-.41-.31h-.35c-.12 0-.31.05-.48.23-.16.18-.63.62-.63 1.5s.65 1.74.74 1.86c.09.12 1.28 1.96 3.11 2.74.43.19.77.3 1.04.38.44.14.83.12 1.15.07.35-.05 1.07-.44 1.22-.86.15-.42.15-.78.11-.86-.05-.08-.17-.13-.35-.22z" fill="#0a0a0a"/>
+  </svg>
+</a>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
